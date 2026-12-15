@@ -1,6 +1,4 @@
 @LibreriaMartinez_HostAddress = http://localhost:5246
 
-GET {{LibreriaMartinez_HostAddress}}/weatherforecast/
+GET {{LibreriaMartinez_HostAddress}}/api/productos/buscar?categoriaId=1&precioMax=150&soloDisponibles=true
 Accept: application/json
-
-###
