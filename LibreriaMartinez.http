@@ -1,0 +1,6 @@
+@LibreriaMartinez_HostAddress = http://localhost:5246
+
+GET {{LibreriaMartinez_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
