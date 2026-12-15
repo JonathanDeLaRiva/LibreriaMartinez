@@ -1,4 +1,88 @@
 @LibreriaMartinez_HostAddress = http://localhost:5246
 
+### Servicio 1: catálogo con filtros combinados
 GET {{LibreriaMartinez_HostAddress}}/api/productos/buscar?categoriaId=1&precioMax=150&soloDisponibles=true
+Accept: application/json
+
+### Servicio 2: compra exitosa (producto 4, dos unidades)
+POST {{LibreriaMartinez_HostAddress}}/api/pedidos
+Content-Type: application/json
+
+{
+  "clienteNombre": "Ana Perez",
+  "clienteEmail": "ana@example.com",
+  "items": [
+    {
+      "productoId": 4,
+      "cantidad": 2
+    }
+  ]
+}
+
+### Verificar el stock actualizado del producto 4
+GET {{LibreriaMartinez_HostAddress}}/api/productos/buscar?termino=Cuaderno
+Accept: application/json
+
+### Servicio 2: stock insuficiente (si el producto 2 tiene 4 unidades)
+POST {{LibreriaMartinez_HostAddress}}/api/pedidos
+Content-Type: application/json
+
+{
+  "clienteNombre": "Ana Perez",
+  "clienteEmail": "ana@example.com",
+  "items": [
+    {
+      "productoId": 2,
+      "cantidad": 5
+    }
+  ]
+}
+
+### Servicio 2: producto inexistente (debe responder 404)
+POST {{LibreriaMartinez_HostAddress}}/api/pedidos
+Content-Type: application/json
+
+{
+  "clienteNombre": "Ana Perez",
+  "clienteEmail": "ana@example.com",
+  "items": [
+    {
+      "productoId": 99999,
+      "cantidad": 1
+    }
+  ]
+}
+
+### Pedido adicional para generar datos de reporte (producto 1)
+POST {{LibreriaMartinez_HostAddress}}/api/pedidos
+Content-Type: application/json
+
+{
+  "clienteNombre": "Luis Torres",
+  "clienteEmail": "luis@example.com",
+  "items": [
+    {
+      "productoId": 1,
+      "cantidad": 1
+    }
+  ]
+}
+
+### Pedido adicional para generar datos de reporte (producto 3)
+POST {{LibreriaMartinez_HostAddress}}/api/pedidos
+Content-Type: application/json
+
+{
+  "clienteNombre": "Marta Diaz",
+  "clienteEmail": "marta@example.com",
+  "items": [
+    {
+      "productoId": 3,
+      "cantidad": 1
+    }
+  ]
+}
+
+### Servicio 3: resumen de ventas e inventario
+GET {{LibreriaMartinez_HostAddress}}/api/reportes/resumen-ecommerce
 Accept: application/json
